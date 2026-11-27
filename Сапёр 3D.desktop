@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Сапёр 3D
+GenericName=Логическая игра
+Comment=Объёмный сапёр: куб 3×3×3
+Exec="/home/student/Игры/Сапёр 3D/Запустить игру.sh"
+Path=/home/student/Игры/Сапёр 3D
+Icon=saper3d
+Terminal=false
+Categories=Game;LogicGame;
+Keywords=minesweeper;saper;3d;игра;сапёр;
+StartupNotify=true

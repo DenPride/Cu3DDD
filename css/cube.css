@@ -1,0 +1,419 @@
+/* ============================================================
+   САПЁР 3D — стили страницы куба
+   ============================================================ */
+
+.app--cube {
+  max-width: 1280px;
+}
+
+.topbar--simple {
+  grid-template-columns: 1fr auto;
+}
+
+.topbar--simple .brand__logo {
+  background: linear-gradient(145deg, rgba(169, 139, 255, 0.22), rgba(56, 232, 255, 0.08));
+  border-color: rgba(169, 139, 255, 0.35);
+  box-shadow: 0 0 28px rgba(169, 139, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.topbar--simple .brand__text h1 span {
+  color: var(--violet);
+  text-shadow: 0 0 18px rgba(169, 139, 255, 0.7);
+}
+
+a.icon-btn {
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.stage--cube {
+  gap: 12px;
+}
+
+/* ---------- сцена ---------- */
+
+.cube-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 340px;
+  height: min(64vh, 760px);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 50% 44%, rgba(34, 78, 145, 0.32), transparent 56%),
+    radial-gradient(circle at 50% 112%, rgba(0, 220, 170, 0.12), transparent 58%),
+    linear-gradient(180deg, rgba(13, 22, 42, 0.92), rgba(5, 9, 18, 0.97));
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+
+.cube-stage.is-dragging { cursor: grabbing; }
+
+.cube-stage.is-shaking { animation: cubeShake 0.42s cubic-bezier(.36, .07, .19, .97); }
+
+@keyframes cubeShake {
+  10%, 90% { transform: translate(-1px, 0); }
+  20%, 80% { transform: translate(2px, 0); }
+  30%, 50%, 70% { transform: translate(-5px, 0); }
+  40%, 60% { transform: translate(5px, 0); }
+}
+
+#scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+/* ---------- подсказки поверх сцены ---------- */
+
+.cube-tip {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(6, 12, 24, 0.72);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+  animation: cubeTipFade 9s ease forwards;
+}
+
+@keyframes cubeTipFade {
+  0%, 70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.cube-legend {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: rgba(6, 12, 24, 0.72);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.cube-legend__bar {
+  width: 110px;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg,
+    hsl(190, 100%, 65%),
+    hsl(150, 100%, 60%),
+    hsl(110, 100%, 60%),
+    hsl(70, 100%, 60%),
+    hsl(40, 100%, 62%),
+    hsl(0, 100%, 62%));
+  box-shadow: 0 0 14px rgba(56, 232, 255, 0.25);
+}
+
+/* ---------- выбранный локальный куб ---------- */
+
+.selection-bar {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 6px 5px 11px;
+  border-radius: 999px;
+  background: rgba(4, 22, 20, 0.86);
+  border: 1px solid rgba(77, 255, 166, 0.42);
+  color: var(--text);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 20px rgba(77, 255, 166, 0.16);
+}
+
+.selection-bar[hidden] { display: none; }
+
+.selection-bar__label {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.selection-bar__close {
+  width: 23px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(77, 255, 166, 0.38);
+  background: rgba(77, 255, 166, 0.1);
+  color: var(--green);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  transition: 0.16s;
+}
+
+.selection-bar__close:hover {
+  background: rgba(77, 255, 166, 0.24);
+  border-color: rgba(77, 255, 166, 0.7);
+}
+
+/* ---------- монеты и подсказки ---------- */
+
+.wallet {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 200, 87, 0.34);
+  background: linear-gradient(145deg, rgba(255, 200, 87, 0.13), rgba(255, 200, 87, 0.04));
+  color: var(--amber);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: border-color 0.16s, box-shadow 0.16s;
+}
+
+.wallet__icon { font-size: 15px; line-height: 1; }
+.wallet__value { min-width: 2ch; text-align: right; }
+
+.wallet.is-bump {
+  animation: walletBump 0.36s cubic-bezier(0.2, 0.9, 0.3, 1.25);
+  border-color: rgba(255, 200, 87, 0.7);
+  box-shadow: 0 0 22px rgba(255, 200, 87, 0.24);
+}
+
+@keyframes walletBump {
+  0%, 100% { transform: scale(1); }
+  38% { transform: scale(1.09); }
+}
+
+.btn--hint {
+  border-color: rgba(255, 200, 87, 0.34);
+  color: var(--amber);
+  background: rgba(255, 200, 87, 0.06);
+}
+
+.btn--hint:hover {
+  border-color: rgba(255, 200, 87, 0.66);
+  background: rgba(255, 200, 87, 0.13);
+  box-shadow: 0 0 20px rgba(255, 200, 87, 0.12);
+}
+
+.btn--hint:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+  border-color: var(--line);
+  color: var(--muted);
+  background: rgba(12, 21, 39, 0.6);
+  box-shadow: none;
+}
+
+.hint-cost {
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(255, 200, 87, 0.14);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.btn--hint:disabled .hint-cost {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ---------- срез куба ---------- */
+
+.slice {
+  flex: 1 1 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.slice__label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.slice.is-active .slice__label { color: var(--cyan); }
+
+.slice__sides {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9px;
+  background: rgba(6, 12, 24, 0.7);
+  border: 1px solid var(--line);
+}
+
+.slice__sides button {
+  width: 28px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.16s;
+}
+
+.slice__sides button:hover {
+  color: var(--text);
+  background: rgba(56, 232, 255, 0.08);
+}
+
+.slice__sides button.is-active {
+  color: var(--text);
+  background: linear-gradient(145deg, rgba(56, 232, 255, 0.24), rgba(77, 255, 166, 0.12));
+  box-shadow: inset 0 0 0 1px rgba(56, 232, 255, 0.38);
+}
+
+.slice__sides button:focus-visible,
+.slice__range input:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.slice__range {
+  display: flex;
+  align-items: center;
+}
+
+.slice__range input {
+  width: clamp(96px, 18vw, 170px);
+  accent-color: var(--cyan);
+  cursor: pointer;
+}
+
+.slice__value {
+  min-width: 44px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.slice.is-active .slice__value { color: var(--cyan); }
+
+/* ---------- модальное окно правил ---------- */
+
+.cube-help-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 12px 0 4px;
+}
+
+.cube-help-card {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(8, 15, 29, 0.7);
+  border: 1px solid var(--line);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.cube-help-card b {
+  display: block;
+  color: var(--text);
+  margin-bottom: 3px;
+  font-size: 12px;
+}
+
+/* ---------- адаптив ---------- */
+
+@media (max-width: 860px) {
+  .topbar--simple {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "brand actions";
+  }
+  .cube-stage {
+    height: min(58vh, 640px);
+  }
+}
+
+@media (max-width: 560px) {
+  .cube-stage {
+    height: 54vh;
+    min-height: 300px;
+  }
+  .cube-legend { display: none; }
+  .cube-tip {
+    font-size: 10px;
+    max-width: calc(100% - 100px);
+    white-space: normal;
+    text-align: center;
+  }
+  .selection-bar {
+    right: 10px;
+    bottom: 10px;
+    max-width: calc(100% - 20px);
+    font-size: 10px;
+  }
+  .selection-bar__label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .slice { gap: 7px; }
+  .slice__sides button { width: 26px; }
+  .slice__range input { width: min(40vw, 150px); }
+  .wallet { min-height: 36px; padding: 0 9px; font-size: 12px; }
+  .hint-cost { font-size: 9px; }
+  .cube-help-grid { grid-template-columns: 1fr; }
+}
+
+/* На невысоких экранах сцена забирает свободное место, панель остаётся видимой */
+@media (max-height: 700px) {
+  .app--cube {
+    height: 100dvh;
+    min-height: 0;
+  }
+  .app--cube .stage--cube {
+    gap: 8px;
+    min-height: 0;
+  }
+  .app--cube .cube-stage {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 220px;
+  }
+  .app--cube .hud {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+}
